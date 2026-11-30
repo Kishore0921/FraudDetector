@@ -1,0 +1,58 @@
+{
+  "dataset_id": "theman10/paysim",
+  "source": "Hugging Face (theman10/paysim)",
+  "citation": "Lopez-Rojas, E. A., Elmir, A., & Axelsson, S. (2016). PaySim: A financial mobile money simulator for fraud detection.",
+  "license": "CC BY-SA 4.0",
+  "full_dataset_total_records": 6362620,
+  "full_dataset_fraud_count": 8213,
+  "active_dataset_records": 508213,
+  "active_dataset_fraud_count": 8213,
+  "active_dataset_legitimate_count": 500000,
+  "fraud_percentage": 1.6161,
+  "class_imbalance_ratio": "1:60",
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "data_types": {
+    "step": "int64",
+    "type": "str",
+    "amount": "float64",
+    "nameOrig": "str",
+    "oldbalanceOrg": "float64",
+    "newbalanceOrig": "float64",
+    "nameDest": "str",
+    "oldbalanceDest": "float64",
+    "newbalanceDest": "float64",
+    "isFraud": "int64",
+    "isFlaggedFraud": "int64"
+  },
+  "transaction_types": {
+    "CASH_OUT": 179898,
+    "PAYMENT": 169689,
+    "CASH_IN": 109984,
+    "TRANSFER": 45445,
+    "DEBIT": 3197
+  },
+  "step_range": [
+    1,
+    743
+  ],
+  "amount_stats": {
+    "min": 0.0,
+    "mean": 197767.09,
+    "median": 76539.92,
+    "max": 73823490.36
+  },
+  "target_variable": "isFraud",
+  "leakage_feature_excluded": "isFlaggedFraud (historical rule-based flag, 16 records total)"
+}

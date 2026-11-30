@@ -1,0 +1,54 @@
+{
+  "total_records": 508213,
+  "total_frauds": 8213,
+  "train_set": {
+    "records": 355749,
+    "frauds": 5749,
+    "legitimate": 350000,
+    "fraud_percentage": 1.616
+  },
+  "val_set": {
+    "records": 76232,
+    "frauds": 1232,
+    "legitimate": 75000,
+    "fraud_percentage": 1.6161
+  },
+  "test_set": {
+    "records": 76232,
+    "frauds": 1232,
+    "legitimate": 75000,
+    "fraud_percentage": 1.6161
+  },
+  "scaler": "RobustScaler",
+  "feature_count": 28,
+  "features": [
+    "step",
+    "hour_of_day",
+    "day_of_week",
+    "sin_hour",
+    "cos_hour",
+    "amount",
+    "log_amount",
+    "is_large_amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "orig_balance_diff",
+    "orig_balance_error",
+    "orig_emptied",
+    "orig_depletion_ratio",
+    "amount_to_oldbalance_orig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "dest_balance_diff",
+    "dest_balance_error",
+    "dest_zero_init_balance",
+    "amount_to_dest_oldbalance",
+    "is_dest_merchant",
+    "is_high_risk_type",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER"
+  ]
+}

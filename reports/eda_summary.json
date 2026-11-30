@@ -1,0 +1,95 @@
+{
+  "dimensions": {
+    "rows": 120000,
+    "columns": 11
+  },
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "data_types": {
+    "step": "int64",
+    "type": "str",
+    "amount": "float64",
+    "nameOrig": "str",
+    "oldbalanceOrg": "float64",
+    "newbalanceOrig": "float64",
+    "nameDest": "str",
+    "oldbalanceDest": "float64",
+    "newbalanceDest": "float64",
+    "isFraud": "int64",
+    "isFlaggedFraud": "int64"
+  },
+  "missing_values": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "duplicate_rows": 0,
+  "class_distribution": {
+    "legitimate": 119880,
+    "fraud": 120,
+    "fraud_percentage": 0.1,
+    "imbalance_ratio": "999.0:1"
+  },
+  "transaction_types": {
+    "PAYMENT": 46628,
+    "CASH_OUT": 37551,
+    "CASH_IN": 24434,
+    "TRANSFER": 10251,
+    "DEBIT": 1136
+  },
+  "fraud_by_type": {
+    "CASH_OUT": 61,
+    "TRANSFER": 59
+  },
+  "amount_statistics": {
+    "all": {
+      "count": 120000.0,
+      "mean": 176747.72279291667,
+      "std": 345074.13662812614,
+      "min": 0.32,
+      "25%": 10451.335,
+      "50%": 56639.315,
+      "75%": 216587.44,
+      "max": 10000000.0
+    },
+    "legit": {
+      "count": 119880.0,
+      "mean": 176356.0204737237,
+      "std": 341617.19726868975,
+      "min": 0.32,
+      "25%": 10447.4625,
+      "50%": 56640.545,
+      "75%": 216540.22999999998,
+      "max": 6419835.27
+    },
+    "fraud": {
+      "count": 120.0,
+      "mean": 568058.3396666666,
+      "std": 1535218.6665463275,
+      "min": 164.0,
+      "25%": 16671.96,
+      "50%": 39077.815,
+      "75%": 350705.74,
+      "max": 10000000.0
+    }
+  }
+}
