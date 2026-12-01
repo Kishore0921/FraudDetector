@@ -163,3 +163,54 @@ async def test_analytics_monitoring_endpoint():
         assert "total_predictions" in data
         assert "model_version" in data
         assert "drift_alerts" in data
+
+
+@pytest.mark.asyncio
+async def test_analytics_dataset_endpoint():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        res = await ac.get("/api/v1/analytics/dataset")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["dataset_id"] == "theman10/paysim"
+        assert data["summary"]["total_transactions"] >= 500000
+        assert data["summary"]["fraudulent_transactions"] == 8213
+        assert len(data["type_distribution"]) == 5
+        assert len(data["temporal_trends"]) > 0
+        assert len(data["amount_distribution"]) == 6
+
+
+@pytest.mark.asyncio
+async def test_analytics_by_type_and_trends():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        r_type = await ac.get("/api/v1/analytics/by-type")
+        assert r_type.status_code == 200
+        assert isinstance(r_type.json(), list)
+
+        r_trends = await ac.get("/api/v1/analytics/trends")
+        assert r_trends.status_code == 200
+        assert isinstance(r_trends.json(), list)
+
+
+@pytest.mark.asyncio
+async def test_system_management_stats_and_alerts():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        r_stats = await ac.get("/api/v1/admin/system-stats")
+        assert r_stats.status_code == 200
+        stats = r_stats.json()
+        assert stats["status"] == "HEALTHY"
+        assert "security_notice" in stats
+        assert "model_info" in stats
+        assert "dataset_info" in stats
+
+        r_alerts = await ac.get("/api/v1/admin/alerts")
+        assert r_alerts.status_code == 200
+        alerts = r_alerts.json()
+        assert isinstance(alerts, list)
+        if len(alerts) > 0:
+            alert_id = alerts[0]["id"]
+            r_upd = await ac.patch(f"/api/v1/admin/alerts/{alert_id}", json={
+                "status": "UNDER_REVIEW",
+                "notes": "Verified via automated test"
+            })
+            assert r_upd.status_code == 200
+            assert r_upd.json()["new_status"] == "UNDER_REVIEW"

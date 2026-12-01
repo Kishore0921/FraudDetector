@@ -86,11 +86,13 @@ export default function ModelComparisonPage() {
           <div className="flex items-center gap-4 text-xs font-mono text-slate-300">
             <div className="p-3 rounded-lg bg-brand-darkest/70 border border-brand-border text-center">
               <div className="text-[10px] text-slate-400 uppercase">Dataset Version</div>
-              <div className="font-bold text-white mt-0.5">{comparisonData.dataset_version}</div>
+              <div className="font-bold text-white mt-0.5">{comparisonData.version || 'v2.0.0'}</div>
             </div>
             <div className="p-3 rounded-lg bg-brand-darkest/70 border border-brand-border text-center">
               <div className="text-[10px] text-slate-400 uppercase">Evaluation Pool</div>
-              <div className="font-bold text-emerald-400 mt-0.5">18,000 Test Records</div>
+              <div className="font-bold text-emerald-400 mt-0.5">
+                {((comparisonData.test_fraud_cases || 0) + (comparisonData.test_legitimate_cases || 0)).toLocaleString()} Test Records
+              </div>
             </div>
           </div>
         </div>
@@ -131,7 +133,9 @@ export default function ModelComparisonPage() {
       <div className="glass-card rounded-2xl border border-brand-border overflow-hidden">
         <div className="p-6 border-b border-brand-border">
           <h2 className="text-base font-bold text-white">Algorithm Benchmark Performance Table</h2>
-          <p className="text-xs text-slate-400 mt-0.5">Strict evaluation against 18,000 isolated test transactions (18 Fraudulent, 17,982 Legitimate)</p>
+          <p className="text-xs text-slate-400 mt-0.5">
+            Strict evaluation against {((comparisonData?.test_fraud_cases || 0) + (comparisonData?.test_legitimate_cases || 0)).toLocaleString()} isolated test transactions ({(comparisonData?.test_fraud_cases || 0).toLocaleString()} Fraudulent, {(comparisonData?.test_legitimate_cases || 0).toLocaleString()} Legitimate)
+          </p>
         </div>
 
         <div className="overflow-x-auto">

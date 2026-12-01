@@ -3,20 +3,14 @@ import {
   ShieldAlert,
   ShieldCheck,
   AlertTriangle,
-  ArrowRight,
   Sparkles,
   Info,
-  CheckCircle2,
-  RefreshCw,
-  HelpCircle,
-  TrendingUp,
-  TrendingDown,
   GitCompare,
   Layers
 } from 'lucide-react';
 import { transactionsAPI, simulationAPI, mlAPI } from '../services/api';
 
-export default function PredictionPage() {
+export default function TransactionAnalysisPage() {
   const [formData, setFormData] = useState({
     step: 1,
     type: 'TRANSFER',
@@ -32,12 +26,10 @@ export default function PredictionPage() {
   const [samplePresets, setSamplePresets] = useState(null);
   const [predictionResult, setPredictionResult] = useState(null);
   const [multiModelResult, setMultiModelResult] = useState(null);
-  const [showMultiModel, setShowMultiModel] = useState(false);
   const [loading, setLoading] = useState(false);
   const [multiLoading, setMultiLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Fetch sample presets
   useEffect(() => {
     simulationAPI.getSampleInputs()
       .then((res) => setSamplePresets(res.data))
@@ -76,12 +68,12 @@ export default function PredictionPage() {
     try {
       const res = await transactionsAPI.predict(formData);
       setPredictionResult(res.data.prediction);
-      // Auto run multi-model if enabled
-      if (showMultiModel) {
-        handleCompareMultiModel();
+      if (multiModelResult) {
+        const mRes = await mlAPI.comparePredict(formData);
+        setMultiModelResult(mRes.data);
       }
     } catch (err) {
-      setError(err.response?.data?.detail || 'Inference evaluation failed. Verify inputs.');
+      setError(err.response?.data?.detail || 'Transaction analysis failed. Verify input parameters.');
     } finally {
       setLoading(false);
     }
@@ -89,12 +81,12 @@ export default function PredictionPage() {
 
   const handleCompareMultiModel = async () => {
     setMultiLoading(true);
+    setError('');
     try {
       const res = await mlAPI.comparePredict(formData);
       setMultiModelResult(res.data);
-      setShowMultiModel(true);
     } catch (err) {
-      console.error('Multi-model inference error:', err);
+      setError(err.response?.data?.detail || 'Multi-model comparison failed.');
     } finally {
       setMultiLoading(false);
     }
@@ -104,9 +96,9 @@ export default function PredictionPage() {
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Live Transaction Risk Evaluation</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-white">Transaction Analysis</h1>
         <p className="text-xs text-slate-400 mt-1">
-          Submit online financial transactions to the trained Machine Learning pipeline for real-time risk scoring, SHAP explainability, and multi-model consensus.
+          Submit transaction attributes to the trained ML pipeline for risk scoring, threshold evaluation, SHAP attribution, and database persistence
         </p>
       </div>
 
@@ -115,7 +107,7 @@ export default function PredictionPage() {
         <div className="glass-card p-4 rounded-xl border border-brand-border">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5">
             <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-            Quick-Load Authentic PaySim Benchmark Scenarios
+            Sample PaySim Benchmark Scenarios
           </div>
           <div className="flex flex-wrap gap-2">
             {samplePresets.fraudulent_samples?.map((s, idx) => (
@@ -126,7 +118,7 @@ export default function PredictionPage() {
                 className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20 transition-all font-mono flex items-center gap-1.5 cursor-pointer"
               >
                 <ShieldAlert className="w-3 h-3" />
-                Fraud Drain (${s.amount.toLocaleString()} {s.type})
+                {s.title} (${s.amount.toLocaleString()})
               </button>
             ))}
             {samplePresets.legitimate_samples?.map((s, idx) => (
@@ -137,7 +129,7 @@ export default function PredictionPage() {
                 className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition-all font-mono flex items-center gap-1.5 cursor-pointer"
               >
                 <ShieldCheck className="w-3 h-3" />
-                Legit Txn (${s.amount.toLocaleString()} {s.type})
+                {s.title} (${s.amount.toLocaleString()})
               </button>
             ))}
           </div>
@@ -150,7 +142,7 @@ export default function PredictionPage() {
         <div className="lg:col-span-6 glass-card p-6 rounded-2xl border border-brand-border">
           <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-4 pb-3 border-b border-brand-border flex items-center justify-between">
             <span>Transaction Parameters</span>
-            <span className="text-xs text-slate-400 font-normal">Features passed to Scaler</span>
+            <span className="text-xs text-slate-400 font-normal">Saved to History on Submit</span>
           </h2>
 
           {error && (
@@ -164,7 +156,7 @@ export default function PredictionPage() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1">
-                  Simulation Step (Hour 1-744)
+                  Simulation Step (Hour 1–744)
                 </label>
                 <input
                   type="number"
@@ -188,8 +180,8 @@ export default function PredictionPage() {
                   onChange={handleChange}
                   className="w-full px-3 py-2 rounded-lg bg-brand-darkest/80 border border-brand-border text-white text-xs focus:ring-1 focus:ring-blue-500 font-mono"
                 >
-                  <option value="TRANSFER">TRANSFER (High Risk)</option>
-                  <option value="CASH_OUT">CASH_OUT (High Risk)</option>
+                  <option value="TRANSFER">TRANSFER</option>
+                  <option value="CASH_OUT">CASH_OUT</option>
                   <option value="PAYMENT">PAYMENT</option>
                   <option value="CASH_IN">CASH_IN</option>
                   <option value="DEBIT">DEBIT</option>
@@ -218,10 +210,10 @@ export default function PredictionPage() {
             {/* Origin Sender Account Section */}
             <div className="p-3.5 rounded-xl bg-brand-darkest/50 border border-brand-border space-y-3">
               <span className="text-[11px] font-semibold text-blue-400 uppercase tracking-wider block">
-                Origin / Sender Account Mechanics
+                Sender Account Balances
               </span>
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Origin Identifier (Customer)</label>
+                <label className="block text-[11px] text-slate-400 mb-1">Origin Account ID</label>
                 <input
                   type="text"
                   name="name_orig"
@@ -262,10 +254,10 @@ export default function PredictionPage() {
             {/* Destination Recipient Account Section */}
             <div className="p-3.5 rounded-xl bg-brand-darkest/50 border border-brand-border space-y-3">
               <span className="text-[11px] font-semibold text-indigo-400 uppercase tracking-wider block">
-                Destination / Recipient Account Mechanics
+                Recipient Account Balances
               </span>
               <div>
-                <label className="block text-[11px] text-slate-400 mb-1">Destination Identifier (Merchant / Customer)</label>
+                <label className="block text-[11px] text-slate-400 mb-1">Destination Account ID</label>
                 <input
                   type="text"
                   name="name_dest"
@@ -311,7 +303,7 @@ export default function PredictionPage() {
                 className="flex-1 py-2.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium text-xs rounded-xl shadow-lg shadow-blue-500/20 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4" />
-                <span>{loading ? 'Evaluating Model...' : 'Score Transaction'}</span>
+                <span>{loading ? 'Analyzing...' : 'Analyze Transaction'}</span>
               </button>
 
               <button
@@ -319,10 +311,9 @@ export default function PredictionPage() {
                 onClick={handleCompareMultiModel}
                 disabled={multiLoading}
                 className="py-2.5 px-4 bg-brand-slate hover:bg-slate-700 text-slate-200 font-medium text-xs rounded-xl border border-brand-border transition-all flex items-center gap-2 cursor-pointer"
-                title="Evaluate simultaneously across all 6 trained algorithms"
               >
                 <GitCompare className="w-4 h-4 text-indigo-400" />
-                <span>{multiLoading ? 'Comparing...' : 'Multi-Model Consensus'}</span>
+                <span>{multiLoading ? 'Comparing...' : 'Compare Models'}</span>
               </button>
             </div>
           </form>
@@ -331,18 +322,18 @@ export default function PredictionPage() {
         {/* Results Column */}
         <div className="lg:col-span-6 space-y-6">
           {predictionResult ? (
-            <div className="glass-card p-6 rounded-2xl border border-brand-border space-y-6">
-              {/* Verdict Header Badge */}
+            <div className="glass-card p-6 rounded-2xl border border-brand-border space-y-5">
+              {/* Verdict Header */}
               <div className="flex items-center justify-between pb-4 border-b border-brand-border">
                 <div>
                   <span className="text-xs text-slate-400 block font-mono">
-                    Evaluation Model: {predictionResult.model_version} ({predictionResult.selected_algorithm || 'Production'})
+                    Model: {predictionResult.selected_algorithm || 'Random Forest'} ({predictionResult.model_version})
                   </span>
                   <div className="flex items-center gap-2 mt-1">
                     {predictionResult.is_fraud ? (
                       <div className="flex items-center gap-2 text-rose-400 font-bold text-lg">
                         <ShieldAlert className="w-5 h-5" />
-                        <span>FRAUD ALERT FLAGGED</span>
+                        <span>POTENTIAL FRAUD DETECTED</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 text-emerald-400 font-bold text-lg">
@@ -354,20 +345,20 @@ export default function PredictionPage() {
                 </div>
 
                 <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
-                  predictionResult.severity === 'CRITICAL'
+                  predictionResult.risk_score > 70
                     ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                    : predictionResult.severity === 'MEDIUM'
+                    : predictionResult.risk_score > 30
                     ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                     : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                 }`}>
-                  {predictionResult.severity}
+                  {predictionResult.risk_category}
                 </span>
               </div>
 
-              {/* Gauge & Metrics Row */}
+              {/* Risk Score & Probability */}
               <div className="flex items-center justify-around p-4 rounded-xl bg-brand-darkest/70 border border-brand-border">
                 <div className="text-center">
-                  <span className="text-xs text-slate-400">Risk Score</span>
+                  <span className="text-xs text-slate-400">Estimated Risk Score</span>
                   <div className={`text-4xl font-extrabold font-mono mt-1 ${
                     predictionResult.risk_score > 70
                       ? 'text-rose-400'
@@ -378,18 +369,9 @@ export default function PredictionPage() {
                     {predictionResult.risk_score}
                     <span className="text-xs text-slate-500">/100</span>
                   </div>
-                  <div className={`mt-1 text-xs font-bold uppercase tracking-wider ${
-                    predictionResult.risk_score > 70
-                      ? 'text-rose-400'
-                      : predictionResult.risk_score > 30
-                      ? 'text-amber-400'
-                      : 'text-emerald-400'
-                  }`}>
-                    {predictionResult.risk_category}
-                  </div>
                 </div>
 
-                <div className="h-16 w-px bg-brand-border" />
+                <div className="h-14 w-px bg-brand-border" />
 
                 <div className="space-y-2 text-xs">
                   <div>
@@ -407,29 +389,37 @@ export default function PredictionPage() {
                 </div>
               </div>
 
-              {/* Natural Language Summary Rationale */}
-              <div className="py-2 border-b border-brand-border">
+              {/* Recommended Action */}
+              {predictionResult.recommendation && (
+                <div className="p-3.5 rounded-xl bg-blue-950/30 border border-blue-500/30 text-xs">
+                  <div className="font-semibold text-blue-300 uppercase tracking-wider mb-1">Recommended Action</div>
+                  <p className="text-slate-200">{predictionResult.recommendation}</p>
+                </div>
+              )}
+
+              {/* Summary Rationale */}
+              <div className="py-1 border-b border-brand-border pb-4">
                 <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                   <Info className="w-3.5 h-3.5 text-blue-400" />
-                  Investigative Narrative
+                  Explanation Summary
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed bg-brand-darkest/60 p-3 rounded-lg border border-brand-border">
                   {predictionResult.summary_rationale}
                 </p>
               </div>
 
-              {/* Authentic SHAP Attribution Waterfall */}
-              <div className="pt-2">
+              {/* SHAP Feature Impacts */}
+              <div>
                 <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3 flex items-center justify-between">
-                  <span>SHAP Feature Impacts</span>
+                  <span>SHAP Feature Attributions</span>
                   <span className="text-[10px] text-slate-400 font-mono">TreeExplainer</span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {predictionResult.top_contributing_features?.map((item, idx) => {
                     const isPositive = item.impact_direction === 'Increases Risk';
                     return (
-                      <div key={idx} className="p-3 rounded-lg bg-brand-darkest/40 border border-brand-border text-xs space-y-1.5">
+                      <div key={idx} className="p-3 rounded-lg bg-brand-darkest/40 border border-brand-border text-xs space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="font-semibold text-slate-200">{item.display_name}</span>
                           <span className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
@@ -440,9 +430,7 @@ export default function PredictionPage() {
                             {item.shap_value > 0 ? `+${item.shap_value.toFixed(4)}` : item.shap_value.toFixed(4)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 leading-normal">
-                          {item.explanation}
-                        </p>
+                        <p className="text-[11px] text-slate-400 leading-normal">{item.explanation}</p>
                       </div>
                     );
                   })}
@@ -454,9 +442,9 @@ export default function PredictionPage() {
               <div className="w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-4">
                 <ShieldCheck className="w-8 h-8" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Awaiting Transaction Parameters</h3>
+              <h3 className="text-base font-bold text-white mb-1">Awaiting Transaction Input</h3>
               <p className="text-xs text-slate-400 max-w-sm">
-                Fill in the form on the left or select an authentic PaySim preset above to run immediate ML evaluation.
+                Enter transaction details on the left or pick a PaySim scenario above, then click Analyze Transaction.
               </p>
             </div>
           )}
@@ -467,21 +455,21 @@ export default function PredictionPage() {
               <div className="flex items-center justify-between border-b border-brand-border pb-3">
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-indigo-400" />
-                  <h3 className="font-semibold text-white text-sm">Multi-Model Consensus & Disagreement Audit</h3>
+                  <h3 className="font-semibold text-white text-sm">Multi-Model Comparison</h3>
                 </div>
                 <span className={`text-xs px-2.5 py-0.5 rounded font-bold font-mono ${
                   multiModelResult.consensus.consensus_decision === 'FRAUD'
                     ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
                     : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
                 }`}>
-                  {multiModelResult.consensus.consensus_decision} ({multiModelResult.consensus.fraud_votes}/{multiModelResult.consensus.total_models} Votes)
+                  {multiModelResult.consensus.consensus_decision} ({multiModelResult.consensus.fraud_votes}/{multiModelResult.consensus.total_models})
                 </span>
               </div>
 
               {multiModelResult.consensus.has_disagreement && (
                 <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
-                  <span>Model Disagreement Detected! Inspect the individual algorithm classifications below.</span>
+                  <span>Disagreement detected across trained models.</span>
                 </div>
               )}
 
@@ -493,7 +481,7 @@ export default function PredictionPage() {
                       <span className="text-[11px] text-slate-400 font-mono ml-2">Thresh: {mVal.threshold}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-slate-300">{(mVal.probability * 100).toFixed(2)}% Prob</span>
+                      <span className="font-mono text-slate-300">{(mVal.probability * 100).toFixed(2)}%</span>
                       <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                         mVal.is_fraud
                           ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'

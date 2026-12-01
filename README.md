@@ -214,9 +214,12 @@ Access Console: `http://localhost:5173`
 
 ---
 
-## 12. Verification Tests & Production Safeguards
+## 12. Verification Tests & Security Notice
 
-Run the automated test suite covering ML feature invariance, leak prevention, risk scoring, and backend endpoints:
+> [!WARNING]
+> **Academic Demonstration Mode:** FRAUDGUARD runs in single-user local demonstration mode (`DEMO_SINGLE_USER_MODE=true`) with direct access to the Dashboard and System Management without login barriers. **Do not expose this application publicly** without setting `DEMO_SINGLE_USER_MODE=false` and enabling authentication/HTTPS protection for administrative and retraining endpoints.
+
+Run the automated test suite covering ML feature invariance, leak prevention, risk scoring, dataset analytics, and backend endpoints:
 ```bash
 python -m pytest tests/ -v
 ```

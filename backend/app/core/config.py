@@ -7,12 +7,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    PROJECT_NAME: str = "Online Transaction Fraud Detection API"
+    PROJECT_NAME: str = "FRAUDGUARD"
     VERSION: str = "2.0.0"
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str = "financial-fraud-detection-super-secure-key-2026-xyz-0987"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
+
+    # Academic Single-User Local Demo Mode
+    # WARNING: Set DEMO_SINGLE_USER_MODE=false and enforce authentication/HTTPS before public deployment.
+    DEMO_SINGLE_USER_MODE: bool = True
 
     # Hugging Face Access Token (Optional for public datasets)
     HF_TOKEN: str = ""

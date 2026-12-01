@@ -19,10 +19,8 @@ import {
   Info
 } from 'lucide-react';
 import { mlAPI } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 
 export default function MLLaboratoryPage() {
-  const { isAdmin } = useAuth();
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
   const [selectedModelKey, setSelectedModelKey] = useState('random_forest');
@@ -56,7 +54,6 @@ export default function MLLaboratoryPage() {
   };
 
   const handleRetrain = async () => {
-    if (!isAdmin) return;
     setRetraining(true);
     setRetrainMsg(null);
     try {
@@ -99,18 +96,16 @@ export default function MLLaboratoryPage() {
         </div>
 
         {/* Retrain Action */}
-        {isAdmin && (
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleRetrain}
-              disabled={retraining}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium text-sm rounded-lg shadow-lg shadow-blue-500/20 disabled:opacity-50 transition-all cursor-pointer"
-            >
-              <RotateCcw className={`w-4 h-4 ${retraining ? 'animate-spin' : ''}`} />
-              <span>{retraining ? 'Retraining...' : 'Retrain Pipeline'}</span>
-            </button>
-          </div>
-        )}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleRetrain}
+            disabled={retraining}
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium text-sm rounded-lg shadow-lg shadow-blue-500/20 disabled:opacity-50 transition-all cursor-pointer"
+          >
+            <RotateCcw className={`w-4 h-4 ${retraining ? 'animate-spin' : ''}`} />
+            <span>{retraining ? 'Retraining...' : 'Retrain Pipeline'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Retrain Alert Notification */}

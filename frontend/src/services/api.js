@@ -9,24 +9,6 @@ const api = axios.create({
   },
 });
 
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-export const authAPI = {
-  login: (username, password) => api.post('/auth/login', { username, password }),
-  register: (userData) => api.post('/auth/register', userData),
-  getMe: () => api.get('/auth/me'),
-  logout: () => api.post('/auth/logout'),
-};
-
 export const transactionsAPI = {
   predict: (txnData) => api.post('/transactions/predict', txnData),
   list: (params) => api.get('/transactions/', { params }),
@@ -34,6 +16,7 @@ export const transactionsAPI = {
 };
 
 export const analyticsAPI = {
+  getDataset: () => api.get('/analytics/dataset'),
   getSummary: () => api.get('/analytics/summary'),
   getByType: () => api.get('/analytics/by-type'),
   getRiskDistribution: () => api.get('/analytics/risk-distribution'),
@@ -51,7 +34,6 @@ export const mlAPI = {
 };
 
 export const adminAPI = {
-  getUsers: () => api.get('/admin/users'),
   getAlerts: (params) => api.get('/admin/alerts', { params }),
   updateAlertStatus: (alertId, status, notes) =>
     api.patch(`/admin/alerts/${alertId}`, { status, notes }),

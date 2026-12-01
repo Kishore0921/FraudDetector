@@ -6,7 +6,7 @@ import os
 import sys
 import json
 from datetime import datetime, timezone
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 
 from backend.app.schemas.schemas import (
@@ -18,6 +18,7 @@ from backend.app.schemas.schemas import (
     ModelRetrainRequest,
     ModelRetrainResponse,
 )
+from backend.app.core.config import settings
 from backend.app.routes.deps import get_predictor, get_current_user
 from backend.app.models.models import User
 from ml.predict import FraudPredictor
@@ -166,14 +167,15 @@ def list_model_versions():
 def trigger_retraining(
     request: ModelRetrainRequest,
     background_tasks: BackgroundTasks,
-    current_user: User = Depends(get_current_user),
+    current_user: Optional[User] = Depends(get_current_user),
 ):
     """
-    Admin-only endpoint to trigger automated retraining on Hugging Face dataset.
-    Runs asynchronously with safety checks to ensure working models are not overwritten on failure.
+    Triggers automated retraining on Hugging Face dataset.
+    Protected when DEMO_SINGLE_USER_MODE=false (requires admin auth).
     """
-    if current_user.role != "admin":
-        raise HTTPException(status_code=403, detail="Admin authorization required to trigger model retraining.")
+    if not settings.DEMO_SINGLE_USER_MODE:
+        if current_user is None or current_user.role != "admin":
+            raise HTTPException(status_code=403, detail="Admin authorization required to trigger model retraining.")
 
     # Retraining in background
     def safe_retrain():

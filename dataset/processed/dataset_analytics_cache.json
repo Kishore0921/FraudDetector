@@ -1,0 +1,513 @@
+{
+  "source_scope": "Full PaySim Dataset (Hugging Face)",
+  "dataset_id": "theman10/paysim",
+  "license": "CC BY-SA 4.0",
+  "citation": "Lopez-Rojas, E. A., Elmir, A., & Axelsson, S. (2016). PaySim: A financial mobile money simulator for fraud detection.",
+  "is_full_dataset": true,
+  "summary": {
+    "total_transactions": 6362620,
+    "fraudulent_transactions": 8213,
+    "legitimate_transactions": 6354407,
+    "fraud_percentage": 0.1291,
+    "class_imbalance_ratio": "773.7:1",
+    "total_volume_amount": 1144392944759.77,
+    "fraud_volume_amount": 12056415427.84,
+    "legitimate_volume_amount": 1132336529331.93,
+    "average_transaction_amount": 179861.9,
+    "average_fraud_amount": 1467967.3
+  },
+  "training_splits": {
+    "active_dataset_records": 508213,
+    "train_records": 355749,
+    "train_frauds": 5749,
+    "val_records": 76232,
+    "val_frauds": 1232,
+    "test_records": 76232,
+    "test_frauds": 1232
+  },
+  "type_distribution": [
+    {
+      "type": "CASH_OUT",
+      "count": 2237500,
+      "legitimate_count": 2233384,
+      "fraud_count": 4116,
+      "fraud_rate": 0.184,
+      "share_percentage": 35.17,
+      "total_amount": 394412995224.49,
+      "fraud_amount": 5989202243.83
+    },
+    {
+      "type": "PAYMENT",
+      "count": 2151495,
+      "legitimate_count": 2151495,
+      "fraud_count": 0,
+      "fraud_rate": 0.0,
+      "share_percentage": 33.81,
+      "total_amount": 28093371138.37,
+      "fraud_amount": 0.0
+    },
+    {
+      "type": "CASH_IN",
+      "count": 1399284,
+      "legitimate_count": 1399284,
+      "fraud_count": 0,
+      "fraud_rate": 0.0,
+      "share_percentage": 21.99,
+      "total_amount": 236367391912.46,
+      "fraud_amount": 0.0
+    },
+    {
+      "type": "TRANSFER",
+      "count": 532909,
+      "legitimate_count": 528812,
+      "fraud_count": 4097,
+      "fraud_rate": 0.7688,
+      "share_percentage": 8.38,
+      "total_amount": 485291987263.17,
+      "fraud_amount": 6067213184.01
+    },
+    {
+      "type": "DEBIT",
+      "count": 41432,
+      "legitimate_count": 41432,
+      "fraud_count": 0,
+      "fraud_rate": 0.0,
+      "share_percentage": 0.65,
+      "total_amount": 227199221.28,
+      "fraud_amount": 0.0
+    }
+  ],
+  "temporal_trends": [
+    {
+      "day": 1,
+      "timestamp_or_step": "Day 1",
+      "total": 574255,
+      "fraud_count": 271,
+      "fraud_rate": 0.0472
+    },
+    {
+      "day": 2,
+      "timestamp_or_step": "Day 2",
+      "total": 455238,
+      "fraud_count": 309,
+      "fraud_rate": 0.0679
+    },
+    {
+      "day": 3,
+      "timestamp_or_step": "Day 3",
+      "total": 1070,
+      "fraud_count": 310,
+      "fraud_rate": 28.972
+    },
+    {
+      "day": 4,
+      "timestamp_or_step": "Day 4",
+      "total": 28240,
+      "fraud_count": 262,
+      "fraud_rate": 0.9278
+    },
+    {
+      "day": 5,
+      "timestamp_or_step": "Day 5",
+      "total": 9789,
+      "fraud_count": 252,
+      "fraud_rate": 2.5743
+    },
+    {
+      "day": 6,
+      "timestamp_or_step": "Day 6",
+      "total": 441005,
+      "fraud_count": 228,
+      "fraud_rate": 0.0517
+    },
+    {
+      "day": 7,
+      "timestamp_or_step": "Day 7",
+      "total": 420583,
+      "fraud_count": 272,
+      "fraud_rate": 0.0647
+    },
+    {
+      "day": 8,
+      "timestamp_or_step": "Day 8",
+      "total": 449637,
+      "fraud_count": 278,
+      "fraud_rate": 0.0618
+    },
+    {
+      "day": 9,
+      "timestamp_or_step": "Day 9",
+      "total": 417919,
+      "fraud_count": 255,
+      "fraud_rate": 0.061
+    },
+    {
+      "day": 10,
+      "timestamp_or_step": "Day 10",
+      "total": 392945,
+      "fraud_count": 282,
+      "fraud_rate": 0.0718
+    },
+    {
+      "day": 11,
+      "timestamp_or_step": "Day 11",
+      "total": 417859,
+      "fraud_count": 262,
+      "fraud_rate": 0.0627
+    },
+    {
+      "day": 12,
+      "timestamp_or_step": "Day 12",
+      "total": 349776,
+      "fraud_count": 298,
+      "fraud_rate": 0.0852
+    },
+    {
+      "day": 13,
+      "timestamp_or_step": "Day 13",
+      "total": 428583,
+      "fraud_count": 242,
+      "fraud_rate": 0.0565
+    },
+    {
+      "day": 14,
+      "timestamp_or_step": "Day 14",
+      "total": 397876,
+      "fraud_count": 246,
+      "fraud_rate": 0.0618
+    },
+    {
+      "day": 15,
+      "timestamp_or_step": "Day 15",
+      "total": 401282,
+      "fraud_count": 250,
+      "fraud_rate": 0.0623
+    },
+    {
+      "day": 16,
+      "timestamp_or_step": "Day 16",
+      "total": 375594,
+      "fraud_count": 252,
+      "fraud_rate": 0.0671
+    },
+    {
+      "day": 17,
+      "timestamp_or_step": "Day 17",
+      "total": 425766,
+      "fraud_count": 320,
+      "fraud_rate": 0.0752
+    },
+    {
+      "day": 18,
+      "timestamp_or_step": "Day 18",
+      "total": 20999,
+      "fraud_count": 268,
+      "fraud_rate": 1.2763
+    },
+    {
+      "day": 19,
+      "timestamp_or_step": "Day 19",
+      "total": 11300,
+      "fraud_count": 256,
+      "fraud_rate": 2.2655
+    },
+    {
+      "day": 20,
+      "timestamp_or_step": "Day 20",
+      "total": 19727,
+      "fraud_count": 236,
+      "fraud_rate": 1.1963
+    },
+    {
+      "day": 21,
+      "timestamp_or_step": "Day 21",
+      "total": 24593,
+      "fraud_count": 272,
+      "fraud_rate": 1.106
+    },
+    {
+      "day": 22,
+      "timestamp_or_step": "Day 22",
+      "total": 53437,
+      "fraud_count": 256,
+      "fraud_rate": 0.4791
+    },
+    {
+      "day": 23,
+      "timestamp_or_step": "Day 23",
+      "total": 51012,
+      "fraud_count": 216,
+      "fraud_rate": 0.4234
+    },
+    {
+      "day": 24,
+      "timestamp_or_step": "Day 24",
+      "total": 32709,
+      "fraud_count": 280,
+      "fraud_rate": 0.856
+    },
+    {
+      "day": 25,
+      "timestamp_or_step": "Day 25",
+      "total": 57853,
+      "fraud_count": 240,
+      "fraud_rate": 0.4148
+    },
+    {
+      "day": 26,
+      "timestamp_or_step": "Day 26",
+      "total": 13885,
+      "fraud_count": 272,
+      "fraud_rate": 1.9589
+    },
+    {
+      "day": 27,
+      "timestamp_or_step": "Day 27",
+      "total": 8578,
+      "fraud_count": 280,
+      "fraud_rate": 3.2642
+    },
+    {
+      "day": 28,
+      "timestamp_or_step": "Day 28",
+      "total": 14661,
+      "fraud_count": 248,
+      "fraud_rate": 1.6916
+    },
+    {
+      "day": 29,
+      "timestamp_or_step": "Day 29",
+      "total": 54890,
+      "fraud_count": 260,
+      "fraud_rate": 0.4737
+    },
+    {
+      "day": 30,
+      "timestamp_or_step": "Day 30",
+      "total": 11287,
+      "fraud_count": 268,
+      "fraud_rate": 2.3744
+    },
+    {
+      "day": 31,
+      "timestamp_or_step": "Day 31",
+      "total": 272,
+      "fraud_count": 272,
+      "fraud_rate": 100.0
+    }
+  ],
+  "hourly_patterns": [
+    {
+      "hour": 0,
+      "label": "00:00",
+      "total": 71587,
+      "fraud_count": 300,
+      "fraud_rate": 0.4191
+    },
+    {
+      "hour": 1,
+      "label": "01:00",
+      "total": 27111,
+      "fraud_count": 358,
+      "fraud_rate": 1.3205
+    },
+    {
+      "hour": 2,
+      "label": "02:00",
+      "total": 9018,
+      "fraud_count": 372,
+      "fraud_rate": 4.1251
+    },
+    {
+      "hour": 3,
+      "label": "03:00",
+      "total": 2007,
+      "fraud_count": 326,
+      "fraud_rate": 16.2431
+    },
+    {
+      "hour": 4,
+      "label": "04:00",
+      "total": 1241,
+      "fraud_count": 274,
+      "fraud_rate": 22.079
+    },
+    {
+      "hour": 5,
+      "label": "05:00",
+      "total": 1641,
+      "fraud_count": 366,
+      "fraud_rate": 22.3035
+    },
+    {
+      "hour": 6,
+      "label": "06:00",
+      "total": 3420,
+      "fraud_count": 358,
+      "fraud_rate": 10.4678
+    },
+    {
+      "hour": 7,
+      "label": "07:00",
+      "total": 8988,
+      "fraud_count": 328,
+      "fraud_rate": 3.6493
+    },
+    {
+      "hour": 8,
+      "label": "08:00",
+      "total": 26915,
+      "fraud_count": 368,
+      "fraud_rate": 1.3673
+    },
+    {
+      "hour": 9,
+      "label": "09:00",
+      "total": 283518,
+      "fraud_count": 341,
+      "fraud_rate": 0.1203
+    },
+    {
+      "hour": 10,
+      "label": "10:00",
+      "total": 425729,
+      "fraud_count": 375,
+      "fraud_rate": 0.0881
+    },
+    {
+      "hour": 11,
+      "label": "11:00",
+      "total": 445992,
+      "fraud_count": 324,
+      "fraud_rate": 0.0726
+    },
+    {
+      "hour": 12,
+      "label": "12:00",
+      "total": 483418,
+      "fraud_count": 339,
+      "fraud_rate": 0.0701
+    },
+    {
+      "hour": 13,
+      "label": "13:00",
+      "total": 468474,
+      "fraud_count": 346,
+      "fraud_rate": 0.0739
+    },
+    {
+      "hour": 14,
+      "label": "14:00",
+      "total": 439653,
+      "fraud_count": 353,
+      "fraud_rate": 0.0803
+    },
+    {
+      "hour": 15,
+      "label": "15:00",
+      "total": 416686,
+      "fraud_count": 341,
+      "fraud_rate": 0.0818
+    },
+    {
+      "hour": 16,
+      "label": "16:00",
+      "total": 441612,
+      "fraud_count": 345,
+      "fraud_rate": 0.0781
+    },
+    {
+      "hour": 17,
+      "label": "17:00",
+      "total": 439941,
+      "fraud_count": 353,
+      "fraud_rate": 0.0802
+    },
+    {
+      "hour": 18,
+      "label": "18:00",
+      "total": 580509,
+      "fraud_count": 343,
+      "fraud_rate": 0.0591
+    },
+    {
+      "hour": 19,
+      "label": "19:00",
+      "total": 647814,
+      "fraud_count": 342,
+      "fraud_rate": 0.0528
+    },
+    {
+      "hour": 20,
+      "label": "20:00",
+      "total": 553728,
+      "fraud_count": 340,
+      "fraud_rate": 0.0614
+    },
+    {
+      "hour": 21,
+      "label": "21:00",
+      "total": 247806,
+      "fraud_count": 347,
+      "fraud_rate": 0.14
+    },
+    {
+      "hour": 22,
+      "label": "22:00",
+      "total": 194555,
+      "fraud_count": 351,
+      "fraud_rate": 0.1804
+    },
+    {
+      "hour": 23,
+      "label": "23:00",
+      "total": 141257,
+      "fraud_count": 323,
+      "fraud_rate": 0.2287
+    }
+  ],
+  "amount_distribution": [
+    {
+      "bracket": "< $1K",
+      "total_count": 142642,
+      "legitimate_count": 142584,
+      "fraud_count": 58,
+      "fraud_rate": 0.0407
+    },
+    {
+      "bracket": "$1K - $10K",
+      "total_count": 1143361,
+      "legitimate_count": 1143141,
+      "fraud_count": 220,
+      "fraud_rate": 0.0192
+    },
+    {
+      "bracket": "$10K - $50K",
+      "total_count": 1519944,
+      "legitimate_count": 1519184,
+      "fraud_count": 760,
+      "fraud_rate": 0.05
+    },
+    {
+      "bracket": "$50K - $200K",
+      "total_count": 1883103,
+      "legitimate_count": 1881399,
+      "fraud_count": 1704,
+      "fraud_rate": 0.0905
+    },
+    {
+      "bracket": "$200K - $1M",
+      "total_count": 1542944,
+      "legitimate_count": 1540179,
+      "fraud_count": 2765,
+      "fraud_rate": 0.1792
+    },
+    {
+      "bracket": "> $1M",
+      "total_count": 130626,
+      "legitimate_count": 127920,
+      "fraud_count": 2706,
+      "fraud_rate": 2.0716
+    }
+  ]
+}

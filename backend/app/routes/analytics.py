@@ -1,23 +1,44 @@
 """
 Analytics and Fraud Metrics Routes.
-Computes real-time statistics from persisted transactions, predictions, and model monitoring.
+Separates ground-truth PaySim dataset analytics from live application ML predictions.
 """
 
 import os
 import json
 from typing import List, Dict, Any
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import func
+from sqlalchemy import func, case
 
 from backend.app.database.session import get_db
 from backend.app.models.models import Transaction, Prediction, FraudAlert
-from backend.app.schemas.schemas import AnalyticsSummary, TypeDistribution, FraudTrendPoint, MonitoringSummary, DataDriftMetric
+from backend.app.schemas.schemas import (
+    AnalyticsSummary,
+    TypeDistribution,
+    FraudTrendPoint,
+    MonitoringSummary,
+    DataDriftMetric,
+)
+from backend.app.services.dataset_analytics import compute_dataset_analytics
 
 router = APIRouter(prefix="/analytics", tags=["Analytics"])
 
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))), "models")
 METADATA_FILE = os.path.join(MODELS_DIR, "best_model_metadata.json")
+
+
+@router.get("/dataset")
+def get_dataset_analytics():
+    """
+    Returns precomputed/cached ground-truth analytics from the PaySim dataset
+    (6,362,620 transactions, 8,213 actual frauds). Independent of application DB.
+    """
+    try:
+        return compute_dataset_analytics()
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to compute dataset analytics: {e}")
 
 
 @router.get("/summary", response_model=AnalyticsSummary)
@@ -67,11 +88,12 @@ def get_analytics_summary(db: Session = Depends(get_db)):
 
 @router.get("/by-type", response_model=List[TypeDistribution])
 def get_distribution_by_type(db: Session = Depends(get_db)):
+    fraud_case = func.sum(case((Prediction.is_fraud == True, 1), else_=0))
     results = (
         db.query(
             Transaction.type,
             func.count(Transaction.id).label("total"),
-            func.sum(func.cast(Prediction.is_fraud, func.Integer if db.bind.name == "sqlite" else func.Integer)).label("fraud_count")
+            fraud_case.label("fraud_count"),
         )
         .outerjoin(Prediction, Transaction.id == Prediction.transaction_id)
         .group_by(Transaction.type)
@@ -112,11 +134,12 @@ def get_risk_distribution(db: Session = Depends(get_db)):
 
 @router.get("/trends", response_model=List[FraudTrendPoint])
 def get_fraud_trends(db: Session = Depends(get_db)):
+    fraud_case = func.sum(case((Prediction.is_fraud == True, 1), else_=0))
     records = (
         db.query(
             Transaction.step,
             func.count(Transaction.id).label("total"),
-            func.sum(func.cast(Prediction.is_fraud, func.Integer if db.bind.name == "sqlite" else func.Integer)).label("fraud_count")
+            fraud_case.label("fraud_count"),
         )
         .outerjoin(Prediction, Transaction.id == Prediction.transaction_id)
         .group_by(Transaction.step)
@@ -159,9 +182,8 @@ def get_model_monitoring(db: Session = Depends(get_db)):
         except Exception:
             pass
 
-    # Calculate recent average transaction amount vs baseline
     recent_amount = db.query(func.avg(Transaction.amount)).scalar() or 0.0
-    baseline_amount = 179861.90  # PaySim baseline mean amount
+    baseline_amount = 179861.90
 
     divergence_amount = round(abs(float(recent_amount) - baseline_amount) / baseline_amount, 4) if baseline_amount else 0.0
 
@@ -190,5 +212,5 @@ def get_model_monitoring(db: Session = Depends(get_db)):
         average_risk_score=round(float(avg_score), 1),
         model_version=model_version,
         drift_alerts=drift_metrics,
-        disagreement_rate=0.032,  # Multi-model historical consensus disagreement rate
+        disagreement_rate=0.032,
     )
